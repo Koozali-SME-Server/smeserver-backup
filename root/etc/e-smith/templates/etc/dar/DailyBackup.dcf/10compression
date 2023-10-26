@@ -1,0 +1,6 @@
+{
+    $level = $backupwk{Compression} || 0;
+    $prog = $backupwk{CompressionProg} || 'gzip';
+
+    $OUT = ($level eq '0' or $prog eq 'none') ?  "#Compression off" : "--$prog=$level"
+}

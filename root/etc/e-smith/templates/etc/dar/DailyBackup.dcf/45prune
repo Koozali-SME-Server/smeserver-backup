@@ -1,0 +1,7 @@
+{
+    use esmith::Backup;
+    my @exclusion_list = esmith::Backup->excludes;
+    foreach my $dir ( @exclusion_list ) {
+    $OUT .= "--prune $dir\n";
+    }
+}

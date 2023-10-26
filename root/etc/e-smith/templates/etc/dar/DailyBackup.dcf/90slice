@@ -1,0 +1,3 @@
+{
+($backupwk{Slice} || '700M') eq '700M' ?  "--slice 700M\n" : "--slice $backupwk{Slice}\n"
+}

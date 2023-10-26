@@ -1,0 +1,945 @@
+ <lexicon lang="en-us">
+  <entry>
+   <base>BACKUP_TITLE</base>
+   <trans>Backup or restore server data</trans>
+  </entry>
+  <entry>
+   <base>BACKUP_DESC</base>
+   <trans>
+    <![CDATA[
+     <P>The server provides two ways to back up and restore
+     your server: using your local desktop or a tape drive.</P>
+
+     <P>The first method creates a copy of your server configuration and user
+     data files, and downloads it to your local desktop via your web browser.
+     Currently your configuration and data files total approximately
+     <b>$tarsize</b>. The backup file will be somewhat less than this,
+     depending on how compressible the data are. The \"Verify desktop backup
+     file\" option can be used to check the integrity of a desktop backup
+     file.</P>
+
+     <P>The tape backup method uses a software package called <I>$module</I>
+     to back up your entire hard disk to tape every night. This requires a
+     supported tape drive and a tape that is not write-protected. The backup
+     is performed automatically at the selected time every night (with a
+     reminder automatically e-mailed to the administrator during the day).
+     Currently your hard disk contains <b>$dumpsize</b> of data.</P>
+
+     <P>Both restore methods allow you to restore your configuration and user
+     data files. <b>Ideally, the restore should be performed on a freshly
+     installed server</b>.</P>
+     ]]>
+    </trans>
+  </entry>
+  <entry>
+   <base>BACKUP_DESC_DAR</base>
+   <trans>
+    <![CDATA[
+     <P>Three ways are provided to back up and restore your 
+     server: using a tape drive, using a network share or a local 
+     removable disk, or using your local desktop.</P>
+
+     <P>Tape Backup. This method uses a software package called <I>$module</I>
+     to back up your entire hard disk to tape every night. This requires a
+     supported tape drive and a tape that is not write-protected. The backup
+     is performed automatically at the selected time every night (with a
+     reminder automatically e-mailed to the administrator during the day).
+     Currently your hard disk contains <b>$dumpsize</b> of data.</P>
+
+     <P>Workstation backup. This method uses a software package called <I>dar</I>
+     to back up your server configuration and data files to a network share 
+     or a local removable disk such as a USB disk. 
+     You can manage how many rotating sets of backups are kept,
+     and how many incremental backups to have in each set. 
+     The backup is performed automatically at the selected time every day. Currently 
+     configuration and data files total approximately <b>$tarsize</b> uncompressed.
+     Twice the compressed data size must be available on the backup share.</P>
+
+     <P>Backup to Desktop. This method creates a copy of your server 
+     configuration and user data files, and downloads it to your 
+     local desktop via your web browser.
+     Currently your configuration and data files total approximately
+     <b>$tarsize</b>. The backup file will be somewhat less than this,
+     depending on how much the data can be compressed. 
+     This file can be used to restore the server from the console if you 
+     copy it to a local removable disk such as a USB disk.</P>
+
+     <P>All backup methods allow you to restore your configuration and user
+     data files. Workstation backup provides individual file restore. <b>Ideally, 
+     full restore should be performed on a freshly installed server</b>.</P>
+     ]]>
+    </trans>
+  </entry>
+  <entry>
+   <base>BACKUP_CONFIG_STATUS</base>
+   <trans>Backup configuration and status</trans>
+  </entry>
+  <entry>
+   <base>TAPE_BACKUPS_ENABLED</base>
+   <trans>
+    <![CDATA[
+     Tape backups are currently <b>enabled</b>.
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>BACKUPS_RUN_AT</base>
+   <trans>Regular tape backups will run at: </trans>
+  </entry>
+  <entry>
+   <base>REMINDER_MESSAGE_AT</base>
+   <trans>Reminder messages will be sent at: </trans>
+  </entry>
+  <entry>
+   <base>TAPE_BACKUPS_DISABLED</base>
+   <trans>
+    <![CDATA[
+    Tape backups are <b>disabled</b>
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>DESKTOP_BACKUP</base>
+   <trans>Backup to desktop</trans>
+  </entry>
+  <entry>
+   <base>DESKTOP_RESTORE</base>
+   <trans>Restore from desktop</trans>
+  </entry>
+  <entry>
+   <base>DESKTOP_VERIFY</base>
+   <trans>Verify desktop backup file</trans>
+  </entry>
+  <entry>
+   <base>TAPE_CONFIGURE</base>
+   <trans>Configure tape backup</trans>
+  </entry>
+  <entry>
+   <base>TAPE_RESTORE</base>
+   <trans>Restore from tape</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_IN_PROGRESS_BEGAN_AT</base>
+   <trans>A system restore is in progress. It began at: </trans>
+  </entry>
+  <entry>
+   <base>REFRESH_THIS_DISPLAY</base>
+   <trans>Refresh this display</trans>
+  </entry>
+  <entry>
+   <base>CONFIGURE_TAPE_BACKUP</base>
+   <trans>Configure tape backup</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_COMPLETED</base>
+   <trans>A system restore has completed</trans>
+  </entry>
+  <entry>
+   <base>STARTED_AT</base>
+   <trans>It began at: </trans>
+  </entry>
+  <entry>
+   <base>FINISHED_AT</base>
+   <trans>and finished at: </trans>
+  </entry>
+  <entry>
+   <base>YOU_MUST_REBOOT</base>
+   <trans>
+    You must reboot the server to activate any configuration changes that were
+    made as a result of this restore. 
+   </trans> 
+  </entry> 
+  <entry>
+   <base>REBOOT</base>
+   <trans>Reboot</trans>
+  </entry>
+  <entry>
+   <base>SELECT_AN_ACTION</base>
+   <trans>Select an action</trans>
+  </entry>
+  <entry>
+   <base>X_BACKUP_OR_RESTORE</base>
+   <trans>X Backup or restore server data</trans>
+  </entry>
+  <entry>
+   <base>ERR_PRE_BACKUP</base>
+   <trans>Error occurred during pre-backup actions.</trans>
+  </entry>
+  <entry>
+   <base>ERR_PRE_RESTORE</base>
+   <trans>Error occurred during pre-restore actions.</trans>
+  </entry>
+  <entry>
+   <base>ERR_POST_BACKUP</base>
+   <trans>Error occurred during post-backup actions.</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_SERVER_CONFIG</base>
+   <trans>Restore server configuration</trans>
+  </entry>
+  <entry>
+   <base>DESKTOP_RESTORE_DESC</base>
+   <trans>
+    <![CDATA[
+    This process will upload a server backup file from your local desktop to your server and restore the configuration and user data files. <B>The restore should be performed on a freshly installed server</B>.
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>FREE_SPACE</base>
+   <trans>
+    <![CDATA[
+     You have approximately $tmpfree free space on the server.
+     Check that desktop backup file is less than $halffree before
+     commencing the restore.
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>MUST_REBOOT_AFTER_RESTORE</base>
+   <trans>After the restore completes you must reboot the server.</trans>
+  </entry>
+  <entry>
+   <base>FILE_TO_RESTORE</base>
+   <trans>Backup file to restore from</trans>
+  </entry>
+  <entry>
+   <base>VERIFY_BACKUP_DESC</base>
+   <trans>
+    <![CDATA[
+    <p>This option will display the names of all files
+    in a previously created desktop backup file. You
+    can use this option to verify the contents of the
+    backup file.</p>
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>SELECT_BACKUP_FILE</base>
+   <trans>Select backup file</trans>
+  </entry>
+  <entry>
+   <base>VERIFY</base>
+   <trans>Verify</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_CANNOT_PROCEED</base>
+   <trans>Unable to proceed with restore of server configuration</trans>
+  </entry>
+  <entry>
+   <base>ANOTHER_RESTORE_IN_PROGRESS</base>
+   <trans>Another restore is in progress. Please try again later.</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_IN_PROGRESS</base>
+   <trans>Restore in progress</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_IN_PROGRESS_DESC</base>
+   <trans>
+    After the restore completes you must reboot the server. Your restore is
+    complete when the words "Restore complete" appear at the bottom of your screen.
+   </trans>
+  </entry>
+  <entry>
+   <base>FILES_HAVE_BEEN_RESTORED</base>
+   <trans>The following files and directories have been restored:</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_FAILED_MSG</base>
+   <trans>Restore failed! There was an error in reading the backup file.</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_COMPLETE</base>
+   <trans>Restore complete</trans>
+  </entry>
+  <entry>
+   <base>ERR_RESTORING_GID</base>
+   <trans>Error occurred while restoring gid of 'www'</trans>
+  </entry>
+  <entry>
+   <base>ERR_RESTORING_INITIAL_GRP</base>
+   <trans>Error occurred while restoring initial group of 'www'.</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_FAILED</base>
+   <trans>Restore failed! The backup file was incomplete.</trans>
+  </entry>
+  <entry>
+   <base>COULD_NOT_EXEC_PIPELINE</base>
+   <trans>Could not execute backup pipeline: </trans>
+  </entry>
+  <entry>
+   <base>COULD_NOT_DECODE</base>
+   <trans>Could not decode backup file: </trans>
+  </entry>
+  <entry>
+   <base>FILES_IN_BACKUP</base>
+   <trans>The following files are considered in the backup :</trans>
+  </entry>
+  <entry>
+   <base>VERIFY_COMPLETE</base>
+   <trans>Verification is complete</trans>
+  </entry>
+  <entry>
+   <base>BACKUP_FILE_INCOMPLETE</base>
+   <trans>The backup file was incomplete</trans>
+  </entry>
+  <entry>
+   <base>ERR_READING_FILE</base>
+   <trans>There was an error in reading the backup file.</trans>
+  </entry>
+  <entry>
+   <base>ENABLE_DISABLE_TAPE</base>
+   <trans>Enable/Disable Nightly Tape Backup</trans>
+  </entry>
+  <entry>
+   <base>TAPE_CONFIG_DESC</base>
+   <trans>
+    <![CDATA[
+    <p>Select whether you wish to enable nightly backups. Then indicate the
+    desired times for the backup and the load tape reminder.</p> <p>The tape
+    backup requires a supported tape drive. A warning message will be sent to
+    the administrator at the designated reminder time if the tape drive is
+    empty.</p>
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>ENABLE_TAPE_BACKUP</base>
+   <trans>Enable tape backup</trans>
+  </entry>
+  <entry>
+   <base>TAPE_BACKUP_TIME</base>
+   <trans>Tape backup time of day (hour/min)</trans>
+  </entry>
+  <entry>
+   <base>LOAD_TAPE_REMINDER_TIME</base>
+   <trans>Load tape reminder time of day (hour/min)</trans>
+  </entry>
+  <entry>
+   <base>AM/PM</base>
+   <trans>AM/PM</trans>
+  </entry>
+  <entry>
+   <base>AM</base>
+   <trans>AM</trans>
+  </entry>
+  <entry>
+   <base>PM</base>
+   <trans>PM</trans>
+  </entry>
+  <entry>
+   <base>UPDATE_CONF</base>
+   <trans>Update</trans>
+  </entry>
+  <entry>
+   <base>UPDATING_TAPE_CONF</base>
+   <trans>Updating tape backup configuration</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_HOUR</base>
+   <trans>Error: invalid backup hour: </trans>
+  </entry>
+  <entry>
+   <base>BETWEEN_0_AND_12</base>
+   <trans>Please choose an hour between 0 and 12.</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_MINUTE</base>
+   <trans>Error: invalid backup minute: </trans>
+  </entry>
+  <entry>
+   <base>BETWEEN_0_AND_59</base>
+   <trans>Please choose a minute between 0 and 59.</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_REMINDER_HOUR</base>
+   <trans>Error: invalid reminder hour: </trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_REMINDER_MINUTE</base>
+   <trans>Error: invalid reminder minute: </trans>
+  </entry>
+  <entry>
+   <base>ERR_CONF_BACKUP</base>
+   <trans>Error occurred during conf-backup event.</trans>
+  </entry>
+  <entry>
+   <base>SUCCESSFULLY_ENABLED_TAPE</base>
+   <trans>Successfully enabled tape backups</trans>
+  </entry>
+  <entry>
+   <base>WITH_BACKUP_TIME</base>
+   <trans>with backup time: </trans>
+  </entry>
+  <entry>
+   <base>WITH_REMINDER_TIME</base>
+   <trans>and load tape reminder time: </trans>
+  </entry>
+  <entry>
+   <base>SUCCESSFULLY_DISABLED</base>
+   <trans>Successfully disabled tape backups</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_CONF_FROM_TAPE</base>
+   <trans>Restore server configuration from tape backup</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_CONF_FROM_TAPE_DESC</base>
+   <trans>
+    <![CDATA[
+    <P>This process will restore the configuration and user data files from a
+    server tape backup. <B>The restore should be performed on a freshly installed server</B>.</P>
+    <P>Ensure that you have loaded the desired backup tape into the tape drive
+    before proceeding.</P>
+    <P>After the restore completes you must reboot the server.</P>
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>RESTORE_FROM_TAPE</base>
+   <trans>Restore From Tape</trans>
+  </entry>
+  <entry>
+   <base>UNABLE_TO_RESTORE_CONF</base>
+   <trans>Unable to restore server configuration</trans>
+  </entry>
+  <entry>
+   <base>RESTORING_FROM_TAPE</base>
+   <trans>Restoring From Tape</trans>
+  </entry>
+  <entry>
+   <base>NOW_RESTORING_FROM_TAPE</base>
+   <trans>
+    Your server configuration and user data
+    files are now being restored from tape.
+   </trans>
+  </entry>
+  <entry>
+   <base>ERR_RESTORING_FROM_TAPE</base>
+   <trans>Error occurred restoring files from tape.</trans>
+  </entry>
+  <entry>
+   <base>ERR_UPDATING_CONF_AFTER_TAPE_RESTORE</base>
+   <trans>Error occurred while updating system configuration after tape 
+     restore.
+   </trans>
+  </entry>
+  <entry>
+   <base>COULD_NOT_FORK</base>
+   <trans>Could not fork: </trans>
+  </entry>
+  <entry>
+   <base>SERVER_REBOOT</base>
+   <trans>Server reboot</trans>
+  </entry>
+  <entry>
+   <base>SERVER_WILL_REBOOT</base>
+   <trans>Your server will now reboot.</trans>
+  </entry>
+  <entry>
+   <base>NO_UID_FOR_NAME</base>
+   <trans>Could not get uid for user named: </trans>
+  </entry>
+  <entry>
+   <base>PAGE_REFRESH_IN</base>
+   <trans><![CDATA[
+    This page will refresh to the status display in {$sec} seconds, or
+    click <a href="/server-manager/cgi-bin/backup">here</a>.
+   ]]></trans>
+  </entry>
+    <entry>
+	<base>Backup or restore</base>
+	<trans>Backup or restore</trans>
+    </entry>
+
+  <entry>
+	<base>BACKUP_DESKTOP_TOO_BIG</base>
+	<trans>
+	<![CDATA[
+	<div class="error">
+	Your server has too much data for a reliable backup to desktop.
+	</div>
+	]]>
+	</trans>
+  </entry>
+   <entry>
+   <base>WORKSTN_BACKUPS_DISABLED</base>
+   <trans>
+    <![CDATA[
+    Workstation backups are <b>disabled</b>
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUPS_ENABLED</base>
+   <trans>
+    <![CDATA[
+     Workstation backups are currently <b>enabled</b>.
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>WKBACKUPS_RUN_AT</base>
+   <trans>Regular workstation backups will run at: </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_CONFIGURE</base>
+   <trans>Configure workstation backup</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_VERIFY</base>
+   <trans>Verify workstation backup</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_RESTORE</base>
+   <trans>Restore from workstation</trans>
+  </entry>
+  <entry>
+   <base>CONFIGURE_WORKSTN_BACKUP</base>
+   <trans>Configure Workstation Backup</trans>
+  </entry>
+  <entry>
+   <base>ENABLE_DISABLE_WORKSTN</base>
+   <trans>Enable/Disable Daily Workstation Backup</trans>
+  </entry>
+  <entry>
+   <base>ENABLE_WORKSTN_BACKUP</base>
+   <trans>Enable Workstation Backup</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_TIME</base>
+   <trans>Workstation backup time of day (hour/min)</trans>
+  </entry>
+  <entry>
+   <base>UPDATING_WORKSTN_CONF</base>
+   <trans>Updating workstation backup configuration</trans>
+  </entry>
+  <entry>
+   <base>SUCCESSFULLY_ENABLED_WORKSTN</base>
+   <trans>Successfully enabled workstation backups</trans>
+  </entry>
+  <entry>
+   <base>SUCCESSFULLY_DISABLED_WORKSTN</base>
+   <trans>Successfully disabled workstation backups</trans>
+  </entry>
+  <entry>
+   <base>VERIFY_WORKSTN_BACKUP_FILE</base>
+   <trans>Verify workstation backup</trans>
+  </entry>
+  <entry>
+   <base>VERIFY_WORKSTN_BACKUP_DESC</base>
+   <trans>
+    <![CDATA[
+    <p>This option will display the names of all files
+    in a previously created workstation daily backup. You
+    can use this option to verify the contents of the
+    backup.<b>You must choose the backup you want to verify</b></p>
+    <p>Only files flagged with [Saved] are contained in the backup.</p>
+    <br/>Backup files are verified from shared folder :  
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>RESTORE_CONF_FROM_WORKSTN</base>
+   <trans>Restore server configuration from workstation backup</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_CONF_FROM_WORKSTN_DESC</base>
+   <trans>
+    <![CDATA[
+    <p>This process will restore the configuration and user data files from a
+    Server workstation backup. <b>The restore
+    should be performed on a freshly installed Server</b>.</p>
+    <p>Ensure that choose the right backup to restore below
+    before proceeding.</p>
+    <p>After the restore completes you must reboot the server.</p>
+    Backup will be restored from : 
+    ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>RESTORE_FROM_WORKSTN</base>
+   <trans>Restore From Workstation</trans>
+  </entry>
+  <entry>
+   <base>RESTORING_FROM_WORKSTN</base>
+   <trans>Restoring From Workstation</trans>
+  </entry>
+  <entry>
+   <base>NOW_RESTORING_FROM_WORKSTN</base>
+   <trans>
+    Your server configuration and user data
+    files are now being restored from workstation shared folder.
+   </trans>
+  </entry>
+  <entry>
+   <base>ERR_RESTORING_FROM_WORKSTN</base>
+   <trans>Error occurred restoring files from workstation.</trans>
+  </entry>
+  <entry>
+   <base>ERR_UPDATING_CONF_AFTER_WORKSTN_RESTORE</base>
+   <trans>Error occurred while updating system configuration after workstation 
+     restore.
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_NAME</base>
+   <trans>Workstation IP or hostname
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_SETTINGS</base>
+   <trans>Workstation Backup Settings</trans>
+  </entry>
+  <entry>
+   <base>SHARED_FOLDER_NAME</base>
+   <trans>Backup share
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_LOGIN</base>
+   <trans>Login name
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTATION_BACKUP_DEST</base>
+   <trans>Backup workstation settings</trans>
+  </entry>
+  <entry>
+   <base>CONFIGURE_WORKSTN_BACKUP_DESC</base>
+   <trans>You can set the number of 
+   successive backup sets to keep on the workstation, with automatic rotation. 
+   Each set may contain saved data for several consecutive days.
+   In this case first backup of the set is full backup, others daily backups are 
+   incremental. You can also set a time limit for each backup session or for incremental 
+   backups only. When this limit occurs, backup is cleanly stopped and the next 
+   incremental backup will safely continue with unsaved and modified datas.</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_WORKSTN</base>
+   <trans>Invalid Workstation IP or Hostname 
+   </trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_FOLDER</base>
+   <trans>Invalid share name
+   </trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_LOGIN</base>
+   <trans>Invalid Login
+   </trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_PASSWORD</base>
+   <trans>Invalid Password</trans>
+  </entry>
+  <entry>
+   <base>ERR_ALREADY_MOUNTED</base>
+   <trans>Backup directory is already mounted</trans>
+  </entry>
+  <entry>
+   <base>ERR_MOUNTING_SMBSHARE</base>
+   <trans>Unable to mount workstation shared folder</trans>
+  </entry>
+  <entry>
+   <base>ERR_NOT_MOUNTED</base>
+   <trans>Backup directory is not mounted</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_NOT_SET</base>
+   <trans>You must first correctly configure your workstation backup</trans>
+  </entry>
+  <entry>
+   <base>NO_BACKUPS_TO_RESTORE</base>
+   <trans>There is no backup set on configured workstation shared folder. Verify your configuration settings.</trans>
+  </entry>
+  <entry>
+   <base>NUMBER_OF_SETS</base>
+   <trans>Number of rotating backup sets</trans>
+  </entry>
+  <entry>
+   <base>NUMBER_OF_FILES_IN_SET</base>
+   <trans>Daily backups in each set</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_SETS_NUMBER</base>
+   <trans>Sets number must be 1 or greater</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_FILES_IN_SET_NUMBER</base>
+   <trans>This number must be 1 or greater. First backup in set is <b>full</b> others are <b>incrementals</b></trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_TIMEOUT</base>
+   <trans>Optional backup session timeout (hours)</trans>
+  </entry>
+  <entry>
+   <base>INC_ONLY_TIMEOUT</base>
+   <trans>Don't timeout full backup sessions</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_TIMEOUT</base>
+   <trans>Maximum backup time must be set between 1 and 24 hours</trans>
+  </entry>
+  <entry>
+   <base>ERR_NO_HOST_DIR</base>
+   <trans>No directory for your host in shared folder. Maybe your host name is different from backup ones</trans>
+  </entry>
+  <entry>
+   <base>ERROR_READING_FILE</base>
+   <trans>Error while reading files from</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_SEL_RESTORE</base>
+   <trans>Selective file restore from workstation</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_SELECTIVE_RESTORE</base>
+   <trans>Workstation selective file restore</trans>
+  </entry>
+  <entry>
+   <base>ALL_BACKUPS</base>
+   <trans>All backups</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_SEL_REST_DESC</base>
+   <trans>
+   <![CDATA[
+   This process will restore only specified files and directories. You must first choose 
+   the backup from which the files will be restored. If you don't know in which backup 
+   are the required files, you can select 'All backups' option. <br/><br/>
+   The next panel will display available files and directories, 
+   so you can choose the ones to restore. To restrict the number of files and directories 
+   displayed in this panel, you have the option to give now a filtering expression, 
+   applied as a regular expression to the displayed names.<br/><br/>
+   You have the responsibility not to restore files which could break the
+   functioning of your server.<br/> <br/>Currently, files will be restored from :  
+   ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>BACKUP_CHOICE</base>
+   <trans>Selecting files to display</trans>
+  </entry>
+  <entry>
+   <base>SELECT_DATE_BEFORE</base>
+   <trans>Restore most recent before</trans>
+  </entry>
+  <entry>
+   <base>FILTER_EXPRESSION</base>
+   <trans>Names filtered by</trans>
+  </entry>
+  <entry>
+   <base>READ_COMPLETE</base>
+   <trans>
+   <![CDATA[
+   You can choose all the directories and files you want to restore in the displayed list 
+   (use ctrl or shift for multiple selection). <br/> <b>Warning :</b> If you select a directory, 
+   all contained files and directories will be restored.<p/>
+   By default the most recent version of selected files is restored, but if you specify a date 
+   in the format <i>[ [ [yyyy/]mm/]dd-]hh:mm[:ss]</i> the process 
+   will restore only the most recent version modified <b>before the given date</b>.
+   ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_SELDATE</base>
+   <trans>Date format is invalid, must be [ [ [yyyy/]mm/]dd-]hh:mm[:ss]. ie: 2005/12/31-08:23:32 or 
+   10-08:32 or 08:32</trans>
+  </entry>
+  <entry>
+   <base>SELECT_FILES_TO_RESTORE</base>
+   <trans>Select files to restore</trans>
+  </entry>
+  <entry>
+   <base>ERR_WHILE_UNMOUNTING</base>
+   <trans>Error occurs when unmounting distant share</trans>
+  </entry>
+  <entry>
+   <base>ERR_DAR_CATALOG</base>
+   <trans>Error when using Dar catalog</trans>
+  </entry>
+  <entry>
+   <base>COMPRESSION_LEVEL</base>
+   <trans>Backup compression level [0-9]</trans>
+  </entry>
+  <entry>
+   <base>FULL_ONLY_ON</base>
+   <trans>Full backup is allowed on</trans>
+  </entry>
+  <entry>
+   <base>ERR_INVALID_COMPRESSION</base>
+   <trans>Compression level must be set between 0 (no compression) and 9 (maximum compression)</trans>
+  </entry>
+  <entry>
+   <base>DOW</base>
+   <trans>Sunday Monday Tuesday Wednesday Thursday Friday Saturday Everyday</trans>
+  </entry>
+  <entry>
+   <base>CONFIGURATION_TO_BE_DONE</base>
+   <trans>Please configure the backup settings.</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_DESC</base>
+   <trans>
+   <![CDATA[
+   <p>This panel displays the present workstation backup configuration. You can 
+   change it in this panel and the next one.</p><p/>
+   ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_NOT_CONFIGURED</base>
+   <trans>
+   <![CDATA[
+   <p>Presently, workstation backup is not configured. You can set this configuration
+   with this panel and the next one.</p><p/>
+   ]]>
+   </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_ENABLED</base>
+   <trans>Backup is </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_USB</base>
+   <trans>Backup is made on local removable disk</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_MNT</base>
+   <trans>Backup is made on mounted disk</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_HOST</base>
+   <trans>Backup is made on LAN workstation </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_VFSTYPE</base>
+   <trans> via </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_SHARE</base>
+   <trans>Destination backup share folder is </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_TOD</base>
+   <trans>Daily backup occurs at </trans>
+  </entry>
+  <entry>
+   <base>LOGIN</base>
+   <trans>Login is </trans>
+  </entry>
+  <entry>
+   <base>PASSWORD</base>
+   <trans>Password is </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_SETSNUM</base>
+   <trans>Number of rotating backup sets is </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_DAYSINSET</base>
+   <trans>Number of daily backups contained in each set is </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_COMPRESSION</base>
+   <trans>Compression level (0-9) of backup is </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_TIMEOUT</base>
+   <trans>Each daily backup session is cleanly timed out after </trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_BACKUP_INCONLY_TIMEOUT</base>
+   <trans>except full backups which are cleanly timed out after 24 hours</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_FULL_BACKUP_EVERYDAY</base>
+   <trans>Full backup sessions (new backup set) are allowed everyday</trans>
+  </entry>
+  <entry>
+   <base>WORKSTN_FULL_BACKUP_DAY</base>
+   <trans>Full backup session (new backup sets) is allowed only on</trans>
+  </entry>
+  <entry>
+   <base>WORKSTATION_BACKUP_SETCONF</base>
+   <trans>Create or modify workstation backup configuration</trans>
+  </entry>
+  <entry>
+   <base>SELECT_VFS_TYPE</base>
+   <trans>Select the type of share for backup destination</trans>
+  </entry>
+  <entry>
+   <base>ERR_NO_USB_DISK</base>
+   <trans>Error : No removable disk available. Please connect a removable disk or select another type of workstation backup.</trans>
+  </entry>
+  <entry>
+   <base>ERR_NO_MOUNTED_DISK</base>
+   <trans>Error : No mounted disk available. Please mount a disk or select another type of workstation backup.</trans>
+  </entry>
+  <entry>
+   <base>HOURS</base>
+   <trans>hours.</trans>
+  </entry>
+  <entry>
+   <base>ERR_NO_FULL_BACKUP</base>
+   <trans>Aborting restore because needed full backup is missing or unreadable.</trans>
+  </entry>
+  <entry>
+   <base>ERR_NO_INC_BACKUP</base>
+   <trans>Aborting restore because the set has missing or unreadable incremental backup number</trans>
+  </entry>
+  <entry>
+   <base>CHECK_TO_VERIFY_FULL_RESTORE</base>
+   <trans>Check here to test integrity of all backups needed for a full restore with the selected backup </trans>
+  </entry>
+  <entry>
+   <base>TESTING_NEEDED_BACKUPS_FOR_RESTORE</base>
+   <trans>Testing all backups needed for a full restore with selected backup</trans>
+  </entry>
+  <entry>
+   <base>TESTED_BACKUP</base>
+   <trans>Testing integrity of backup</trans>
+  </entry>
+  <entry>
+   <base>RESTORE_VERIFY_FAILED</base>
+   <trans>Verify integrity failed</trans>
+  </entry>
+  <entry>
+   <base>CHECK_INTEGRITY_WARNING</base>
+   <trans>Warning : For large backups, checking integrity may be a long task and should be made with daily workstation backup disabled.</trans>
+  </entry>
+  <entry>
+    <base>cifs</base>
+    <trans>cifs</trans>
+  </entry>
+  <entry>
+    <base>nfs</base>
+    <trans>nfs</trans>
+  </entry>
+  <entry>
+    <base>local removable disk</base>
+    <trans>Local removable disk</trans>
+  </entry>
+  <entry>
+    <base>Mounted disk</base>
+    <trans>Mounted disk</trans>
+  </entry>
+  <entry>
+   <base>ERROR_WHEN_TESTING_REMOTE_SERVER</base>
+   <trans>The parameters have been saved, however the remote host is not reachable, please check your settings.</trans>
+  </entry>
+  <entry>
+   <base>DO_NOT_RESTORE_BIN_SBIN_LIB_LIB64_FROM_SME9</base>
+   <trans>If you restore from Koozali SME Server 9 or before, pay attention that some folders in the system are now symlinks. Basic backup configuration does not include /bin, /lib, /lib64, /sbin, /var/lock and /var/run. If you have added them for files in their subdirectories, we will prevent the restoration of those folders to prevent dar from replacing those symlinks and leave the system unusable. Those additions are, however, not recommended as they are at risk to overwrite files provides by rpms.</trans>
+  </entry>
+  <entry>
+   <base>SMBV1</base>
+   <trans>Mount as legacy SMB v1 share (unsecure, not recommended).</trans>
+  </entry>
+
+
+</lexicon>

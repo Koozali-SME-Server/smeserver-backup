@@ -1,0 +1,46 @@
+root:x:0:0:root:/root:/bin/bash
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+adm:x:3:4:adm:/var/adm:/sbin/nologin
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin
+mail:x:8:12:mail:/var/spool/mail:/sbin/nologin
+news:x:9:13:news:/var/spool/news:
+uucp:x:10:14:uucp:/var/spool/uucp:/sbin/nologin
+operator:x:11:0:operator:/root:/sbin/nologin
+games:x:12:100:games:/usr/games:/sbin/nologin
+gopher:x:13:30:gopher:/var/gopher:/sbin/nologin
+ftp:x:14:50:FTP User:/var/ftp:/sbin/nologin
+squid:x:23:23::/var/spool/squid:/dev/null
+mysql:x:27:27:MySQL Server:/var/lib/mysql:/bin/bash
+rpm:x:37:37::/var/lib/rpm:/bin/bash
+ntp:x:38:38::/etc/ntp:/sbin/nologin
+apache:x:48:48:Apache:/var/www:/bin/false
+dns:x:53:53:DNS:/home/dns:/bin/false
+ldap:x:55:55:LDAP User:/var/lib/ldap:/bin/false
+vcsa:x:69:69:virtual console memory owner:/dev:/sbin/nologin
+sshd:x:74:74:Privilege-separated SSH:/var/empty/sshd:/sbin/nologin
+pcap:x:77:77::/var/arpwatch:/sbin/nologin
+fax:x:78:78:mgetty fax spool user:/var/spool/fax:/sbin/nologin
+nobody:x:99:99:Nobody:/:/sbin/nologin
+www:x:100:101:e-smith web server:/home/e-smith:/bin/false
+admin:x:101:101:e-smith administrator:/home/e-smith:/sbin/e-smith/console
+public:x:102:103:e-smith guest:/home/e-smith:/bin/false
+alias:x:400:400::/var/qmail/alias:/bin/false
+qmaild:x:401:400::/var/qmail:/bin/false
+qmaill:x:402:400::/var/qmail:/bin/false
+qmailp:x:403:400::/var/qmail:/bin/false
+qmailq:x:404:401::/var/qmail:/bin/false
+qmailr:x:405:401::/var/qmail:/bin/false
+qmails:x:406:401::/var/qmail:/bin/false
+qmailscan:x:407:407::/var/spool/qmailscan:/bin/false
+jabber:x:408:408::/var/spool/jabber:/bin/bash
+dnscache:x:410:410:DNScache user:/var/service/dnscache:/bin/false
+dnslog:x:411:411:DNScache log user:/var/service/dnscache/log:/bin/false
+nutups:x:420:420::/home/nutups:/bin/bash
+stunnel:x:451:451:chrooted stunnel user user:/var/log/imap/ssl:/bin/false
+trend:x:452:452:trend virus scanner:/home/trend:/bin/bash
+imaplog:x:1001:1001:imap output log user:/var/log/imap:/bin/false
+smelog:x:1002:1002:smelog log user:/var/log/smelog:/bin/false
+cvmlog:x:1003:1003:cvm output log user:/var/log/imap:/bin/false
+spamd:x:1005:1005:spamassassin daemon user:/var/service/spamd:/bin/false
+smelastsys:x:2999:2999:sme last system user marker:/tmp:/bin/false

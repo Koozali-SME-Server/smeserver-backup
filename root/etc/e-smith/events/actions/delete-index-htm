@@ -1,0 +1,2 @@
+#! /bin/sh
+exec rm -f /home/e-smith/files/ibays/Primary/html/index.htm
