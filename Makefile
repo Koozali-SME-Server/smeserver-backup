@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-backup
+# Makefile for source rpm: smeserver-backup
 # $Id: Makefile,v 1.1 2016/02/04 23:12:12 vip-ire Exp $
-NAME := e-smith-backup
+NAME := smeserver-backup
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

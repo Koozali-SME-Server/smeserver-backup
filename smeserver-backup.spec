@@ -1,10 +1,10 @@
 # $Id: e-smith-backup.spec,v 1.30 2023/08/14 16:51:07 jpp Exp $
 
-Summary: e-smith module to provide the backup panel
-%define name e-smith-backup
+Summary: smeserver module to provide the backup panel
+%define name smeserver-backup
 Name: %{name}
 %define version 2.6.0
-%define release 30
+%define release 31
 Version: %{version}
 Release: %{release}%{?dist}
 License: Artistic
@@ -32,6 +32,9 @@ Requires: e-smith-formmagick >= 1.4.0-12
 Requires: nfs-utils
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-31.sme
+- Rename to smeserver-backup [SME: 12359]
+
 * Thu Oct 26 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-30.sme
 - Roll up patches and move to git repo [SME: 12338]
 
@@ -1481,8 +1484,9 @@ Porting Jean-Paul Leclere changes in the SME Server 7 tree to SME Server 8:
 * Sun Jan 7 2001 Jason Miller <jmiller@e-smith.com>
 - initial release
 
+Provides: e-smith-backup
 %description
-e-smith server central backup administration panel
+smeserver server central backup administration panel
 
 %prep
 %setup
