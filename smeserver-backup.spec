@@ -3,8 +3,8 @@
 Summary: smeserver module to provide the backup panel
 %define name smeserver-backup
 Name: %{name}
-%define version 2.6.0
-%define release 31
+%define version 11.0.0
+%define release 1
 Version: %{version}
 Release: %{release}%{?dist}
 License: Artistic
@@ -32,6 +32,9 @@ Requires: e-smith-formmagick >= 1.4.0-12
 Requires: nfs-utils
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
+- Update Release and Version to base version and 1st release for SME11 [SME: 12518]
+
 * Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-31.sme
 - Rename to smeserver-backup [SME: 12359]
 
