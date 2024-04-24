@@ -4,7 +4,7 @@ Summary: smeserver module to provide the backup panel
 %define name smeserver-backup
 Name: %{name}
 %define version 11.0.0
-%define release 4
+%define release 5
 Version: %{version}
 Release: %{release}%{?dist}
 License: Artistic
@@ -32,6 +32,9 @@ Requires: smeserver-formmagick >= 1.4.0-12
 Requires: nfs-utils
 
 %changelog
+* Wed Apr 24 2024 Brian Read <brianr@koozali.org> 11.0.0-5.sme
+- Fix up compression parameter to dar due to change in format [SME: 12647]
+
 * Thu Apr 04 2024 Brian Read <brianr@koozali.org> 11.0.0-4.sme
 - Update createlinks to create smeserver-package-update event[SME: 12579]
 
