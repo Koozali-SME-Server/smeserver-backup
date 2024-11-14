@@ -4,7 +4,7 @@ Summary: smeserver module to provide the backup panel
 %define name smeserver-backup
 Name: %{name}
 %define version 11.0.0
-%define release 6
+%define release 7
 Version: %{version}
 Release: %{release}%{?dist}
 License: Artistic
@@ -32,6 +32,9 @@ Requires: smeserver-formmagick >= 1.4.0-12
 Requires: nfs-utils
 
 %changelog
+* Thu Nov 14 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
+- fix startform/endform to start_form/end_form [SME: 12773]
+
 * Thu Aug 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-6.sme
 - failure at pre-restore [SME: 12722]
 

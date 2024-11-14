@@ -316,7 +316,7 @@ sub showInitial
 	$restore_state = 'idle';
     }
 
-    print $q->startform(
+    print $q->start_form(
 	    -method => 'POST',
 	    -action => $q->url (-absolute => 1)
 	),"\n";
@@ -377,7 +377,7 @@ sub showInitial
 	    -default => 'perform'
 	),"\n";
 
-    print $q->endform,"\n";
+    print $q->end_form,"\n";
 
     esmith::cgi::genFooter($fm);
 
@@ -572,7 +572,7 @@ sub TapeBackupConfig
 	$reminderAMPM = 'PM';
     }
 
-    print $q->startform(
+    print $q->start_form(
 	    -method => 'POST',
 	    -action => $q->url (-absolute => 1)
 	);
@@ -676,7 +676,7 @@ sub TapeBackupConfig
 	    -default => 'tape-configure'
 	);
 
-    print $q->endform;
+    print $q->end_form;
     print '</table>';
 
     esmith::cgi::genFooter($fm);
@@ -890,7 +890,7 @@ sub tapeRestore ()
 		-default => 'tape-restore'
 	    );
 
-	print $q->endform;
+	print $q->end_form;
 	esmith::cgi::genFooter($fm);
 }
 
@@ -1119,7 +1119,7 @@ sub WorkstnBackupConfig
     }
     else { print $fm->localise('WORKSTN_BACKUP_NOT_CONFIGURED'), '<br/>' }
 
-    print $q->startform(
+    print $q->start_form(
 	    -method => 'POST',
 	    -action => $q->url (-absolute => 1)
 	);
@@ -1158,7 +1158,7 @@ sub WorkstnBackupConfig
 	);
     print '</table>';
 
-    print $q->endform;
+    print $q->end_form;
 
     esmith::cgi::genFooter ($q);
     return;
@@ -1268,7 +1268,7 @@ sub WorkstnBackupConfig1
     }
 
 
-    print $q->startform(
+    print $q->start_form(
 	    -method => 'POST',
 	    -action => $q->url (-absolute => 1)
 	);
@@ -1486,7 +1486,7 @@ sub WorkstnBackupConfig1
 	);
     print '</table>';
 
-    print $q->endform;
+    print $q->end_form;
 
     esmith::cgi::genFooter ($q);
     return;
@@ -1924,7 +1924,7 @@ sub workstnVerify ()
 	    -default => 'workstn-verify'
 	);
 
-    print $q->endform;
+    print $q->end_form;
 
     esmith::cgi::genFooter ($q);
 }
@@ -2279,7 +2279,7 @@ sub workstnRestore ()
 	-default => 'workstn-restore'
     );
 
-    print $q->endform;
+    print $q->end_form;
 
     esmith::cgi::genFooter ($q);
 }
@@ -2480,7 +2480,7 @@ sub performWorkstnRestore
 
 	print $q->p ($q->b ($message));
 
-        print $q->startform(
+        print $q->start_form(
 	    -method => 'POST',
 	    -action => $q->url (-absolute => 1)
 	);
@@ -2502,7 +2502,7 @@ sub performWorkstnRestore
 	    -default => 'perform'
 	),"\n";
         print $q->end_table,"\n";
-	print $q->endform;
+	print $q->end_form;
 
 	esmith::cgi::genFooter ($q);
     }
@@ -2686,7 +2686,7 @@ sub workstnSelRestore()
 	    -default => 'workstn-sel-restore'
 	);
 
-    print $q->endform;
+    print $q->end_form;
 
 
     esmith::cgi::genFooter ($q);
@@ -2843,7 +2843,7 @@ sub performWorkstnSelRestore
 	    -value => $seldatebf
 	);
 
-    print $q->endform;
+    print $q->end_form;
 
     esmith::cgi::genFooter ($q);
 
