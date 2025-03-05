@@ -1,0 +1,5 @@
+{
+ foreach my $sservice (qw(backup backupwk)) {
+  $DB->set_prop($sservice, "type", "configuration") if  ${$sservice}{type} eq "service";
+  }
+}
