@@ -4,7 +4,7 @@ Summary: smeserver module to provide the backup panel
 %define name smeserver-backup
 Name: %{name}
 %define version 11.0.0
-%define release 8
+%define release 9
 Version: %{version}
 Release: %{release}%{?dist}
 License: Artistic
@@ -32,6 +32,9 @@ Requires: smeserver-formmagick >= 1.4.0-12
 Requires: nfs-utils
 
 %changelog
+* Tue Apr 21 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-9.sme
+- remove legacy server-manager panel [SME: 13506]
+
 * Wed Mar 05 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
 - change key type from service to configuration [SME: 11367]
 
