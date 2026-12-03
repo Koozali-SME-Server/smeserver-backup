@@ -107,10 +107,10 @@ sub restore_list
         'etc/gshadow',
         'etc/samba/secrets.tdb',
         'etc/samba/smbpasswd',
-	'etc/samba/schannel_store.tdb',
-	'etc/backup-data.d',
-	'var/lib/samba/group_mapping.tdb',
-	'var/lib/samba/account_policy.tdb',
+    'etc/samba/schannel_store.tdb',
+    'etc/backup-data.d',
+    'var/lib/samba/group_mapping.tdb',
+    'var/lib/samba/account_policy.tdb',
     );
     #add all paths in .include files
     push @backup, $self->includes;
@@ -254,66 +254,107 @@ END { unlink @Scratch_Files }
 
 sub merge_passwd
 {
-    my ($self, $pre_restored, $restored) = @_;
+    my ($self, $pre_restored, $restored, $pre_restored_shadow, $restored_shadow) = @_;
 
-    $restored ||= '/etc/passwd';
+    $restored        ||= '/etc/passwd';
+    $restored_shadow ||= '/etc/shadow';
 
-    my $tmp = "${restored}.$$";
-    push @Scratch_Files, $tmp;
+    my $tmp        = "${restored}.$$";
+    my $tmp_shadow = "${restored_shadow}.$$";
+    push @Scratch_Files, $tmp, $tmp_shadow;
+
+    # Save away the recently restored passwd and shadow files
     copy $restored, $tmp or warn "Couldn't copy $restored, $tmp\n";
-    copy $pre_restored, $restored or warn "Couldn't copy $pre_restored, $restored\n";
+    if ( -f $restored_shadow )
+    {
+        copy $restored_shadow, $tmp_shadow or warn "Couldn't copy $restored_shadow, $tmp_shadow\n";
+        chmod 0000, $tmp_shadow;
+    }
 
-    my $merge_from = new Unix::PasswdFile($tmp, rmode => 'r' );
+    # Put the pre-restore passwd and shadow files back in place
+    copy $pre_restored, $restored or warn "Couldn't copy $pre_restored, $restored\n";
+    if ( $pre_restored_shadow and -f $pre_restored_shadow )
+    {
+        copy $pre_restored_shadow, $restored_shadow
+            or warn "Couldn't copy $pre_restored_shadow, $restored_shadow\n";
+        chmod 0000, $restored_shadow;
+    }
+
+    my $merge_from = new Passwd::Unix(
+        passwd  => $tmp,
+        ( -f $tmp_shadow ? ( shadow => $tmp_shadow ) : () ),
+    );
 
     unless ($merge_from)
     {
-	warn "merge_passwd: Couldn't open restored password object\n";
-	return undef;
+        warn "merge_passwd: Couldn't open restored password object\n";
+        return undef;
     }
 
-    my $merge_into = new Unix::PasswdFile($restored);
+    my $merge_into = new Passwd::Unix(
+        passwd  => $restored,
+        ( -f $restored_shadow ? ( shadow => $restored_shadow ) : () ),
+    );
 
     unless ($merge_into)
     {
-	warn "merge_passwd: Couldn't open current password object\n";
-	return undef;
+        warn "merge_passwd: Couldn't open current password object\n";
+        return undef;
     }
 
     foreach my $user ($merge_from->users)
     {
-	my @details = $merge_into->user($user);
+        my @from_details = $merge_from->user($user);
+        my @into_details = $merge_into->user($user);
+        #warn "DEBUG $user: count=" . scalar(@from_details) . " values=[" . join('|', map { $_ // 'UNDEF' } @from_details) . "]\n";
+	#next unless @from_details;
+	# Ensure all 6 fields ($pwd, $uid, $gid, $gecos, $home, $shell) are defined
+        # (handles legacy EL5 passwd entries with empty trailing shell or missing fields)
+	#@from_details = map { defined $_ ? $_ : '' } @from_details[0..5];
 
-	if ( _homedir_ok($merge_from->home($user)) )
-	{
-	    unless ( defined $details[0] )
-	    {
-		$merge_into->user($user, $merge_from->user($user));
-		warn "merge_passwd: Restoring user $user\n";
-	    }
+        # @from_details = ($pwd_hash, $uid, $gid, $gecos, $home, $shell)
+        if ( _homedir_ok($from_details[4]) )
+        {
+            unless ( defined $into_details[0] )
+            {
+                $merge_into->user($user, @from_details);
+                warn "merge_passwd: Restoring user $user\n";
+            }
 
-	    next;
-	}
+            next;
+        }
 
-	unless ( defined $details[0] )
-	{
-	    warn "merge_passwd: $user - Missing after restore\n";
-	    next;
-	}
+        unless ( defined $into_details[0] )
+        {
+            warn "merge_passwd: $user - Missing after restore\n";
+            next;
+        }
 
-	unless ( $merge_into->uid($user) eq $merge_from->uid($user) )
-	{
-	    warn "merge_passwd: $user - UID changed during restore\n";
-	    next;
-	}
+        unless ( $into_details[1] eq $from_details[1] )
+        {
+            warn "merge_passwd: $user - UID changed during restore\n";
+            next;
+        }
 
-	unless ( $merge_into->gid($user) eq $merge_from->gid($user) )
-	{
-	    warn "merge_passwd: $user - GID changed during restore\n";
-	    next;
-	}
+        unless ( $into_details[2] eq $from_details[2] )
+        {
+            warn "merge_passwd: $user - GID changed during restore\n";
+            next;
+        }
     }
 
-    $merge_into->commit;
+    # Restore root and admin passwords in shadow while keeping installed passwd fields
+    foreach my $special_user ( qw(root admin) )
+    {
+        my @from_details = $merge_from->user($special_user);
+        my @into_details = $merge_into->user($special_user);
+
+        if ( defined $from_details[0] and defined $into_details[0] )
+        {
+            $into_details[0] = $from_details[0];
+            $merge_into->user($special_user, @into_details);
+        }
+    }
 
     return 1;
 }
@@ -365,74 +406,98 @@ is( $srcmd5, $destmd5,  'merge_group output looks good' );
 
 sub merge_group
 {
-    my ($self, $pre_restored, $restored) = @_;
+    my ($self, $pre_restored, $restored, $pre_restored_gshadow, $restored_gshadow) = @_;
 
-    $restored ||= '/etc/group';
+    $restored         ||= '/etc/group';
+    $restored_gshadow ||= '/etc/gshadow';
 
-    my $tmp = "${restored}.$$";
-    push @Scratch_Files, $tmp;
+    my $tmp         = "${restored}.$$";
+    my $tmp_gshadow = "${restored_gshadow}.$$";
+    push @Scratch_Files, $tmp, $tmp_gshadow;
+
+    # Save away the recently restored group and gshadow files
     copy $restored, $tmp or warn "Couldn't copy $restored, $tmp\n";
-    copy $pre_restored, $restored or warn "Couldn't copy $pre_restored, $restored\n";
+    if ( -f $restored_gshadow )
+    {
+        copy $restored_gshadow, $tmp_gshadow
+            or warn "Couldn't copy $restored_gshadow, $tmp_gshadow\n";
+        chmod 0000, $tmp_gshadow;
+    }
 
-    my $merge_from = new Passwd::Unix(group => $tmp);
+    # Put the pre-restore group and gshadow files back in place
+    copy $pre_restored, $restored or warn "Couldn't copy $pre_restored, $restored\n";
+    if ( $pre_restored_gshadow and -f $pre_restored_gshadow )
+    {
+        copy $pre_restored_gshadow, $restored_gshadow
+            or warn "Couldn't copy $pre_restored_gshadow, $restored_gshadow\n";
+        chmod 0000, $restored_gshadow;
+    }
+
+    my $merge_from = new Passwd::Unix(
+        group => $tmp,
+        ( -f $tmp_gshadow ? ( gshadow => $tmp_gshadow ) : () ),
+    );
 
     unless ($merge_from)
     {
-	warn "merge_group: Couldn't open restored group object\n";
-	return undef;
+        warn "merge_group: Couldn't open restored group object\n";
+        return undef;
     }
 
-    my $merge_into = new Passwd::Unix(group => $restored);
+    my $merge_into = new Passwd::Unix(
+        group => $restored,
+        ( -f $restored_gshadow ? ( gshadow => $restored_gshadow ) : () ),
+    );
 
     unless ($merge_into)
     {
-	warn "merge_group: Couldn't open current group object\n";
-	return undef;
+        warn "merge_group: Couldn't open current group object\n";
+        return undef;
     }
 
     my $passwd_file = $ENV{ESMITH_BACKUP_PASSWD_FILE} || '/etc/passwd';
 
-    my $passwd = new Unix::PasswdFile($passwd_file, rmode => 'r' );
+    my $passwd = new Unix::PasswdFile($passwd_file, rmode => 'r');
 
     unless ($passwd)
     {
-	warn "merge_group: Couldn't open password object\n";
-	return undef;
+        warn "merge_group: Couldn't open password object\n";
+        return undef;
     }
 
     foreach my $group ($merge_from->groups)
     {
-	my @details = $merge_into->group($group);
+        my @details = $merge_into->group($group);
 
-	if ( $passwd->user($group) and _homedir_ok($passwd->home($group)) )
-	{
-	    unless ( defined $details[0] )
-	    {
-		$merge_into->group($group, $merge_from->group($group));
-		warn "merge_group: Restoring group $group\n";
-	    }
+        if ( $passwd->user($group) and _homedir_ok($passwd->home($group)) )
+        {
+            unless ( defined $details[0] )
+            {
+                $merge_into->group($group, $merge_from->group($group));
+                warn "merge_group: Restoring group $group\n";
+            }
 
-	    next;
-	}
+            next;
+        }
 
-	unless ( defined $details[0] )
-	{
-	    warn "merge_group: $group - Missing after restore\n";
-	    next;
-	}
+        unless ( defined $details[0] )
+        {
+            warn "merge_group: $group - Missing after restore\n";
+            next;
+        }
 
-	my ($merge_into_gid, undef) = $merge_into->group($group);
-	my ($merge_from_gid, undef) = $merge_from->group($group);
-	unless ($merge_into_gid eq $merge_from_gid)
-	{
-	    warn "merge_group: $group - GID changed during restore\n";
-	    next;
-	}
+        my ($merge_into_gid, undef) = $merge_into->group($group);
+        my ($merge_from_gid, undef) = $merge_from->group($group);
+        unless ($merge_into_gid eq $merge_from_gid)
+        {
+            warn "merge_group: $group - GID changed during restore\n";
+            next;
+        }
     }
 
     foreach my $special_group ( qw(admin www shared) )
     {
-	$merge_into->group($special_group, $merge_from->group($special_group));
+        $merge_into->group($special_group, $merge_from->group($special_group));
     }
 
     return 1;
@@ -452,8 +517,8 @@ sub save_system_files
 
     unless (chdir ESMITH_RESTORE_CACHE)
     {
-	warn "Couldn't change to cache directory\n";
-	return undef;
+    warn "Couldn't change to cache directory\n";
+    return undef;
     }
 
     foreach my $file ( $self->restore_list )
@@ -461,10 +526,10 @@ sub save_system_files
         if ( -f "/$file" )
         {
             unless (copy "/$file", "./$file")
-	    {
-		warn "Couldn't copy /$file to ./$file\n";
-		$return = undef;
-	    }
+        {
+        warn "Couldn't copy /$file to ./$file\n";
+        $return = undef;
+        }
         }
     }
 
@@ -483,13 +548,14 @@ sub merge_system_files
 
     unless (chdir ESMITH_RESTORE_CACHE)
     {
-	warn "Couldn't change to cache directory\n";
-	return undef;
+        warn "Couldn't change to cache directory\n";
+        return undef;
     }
 
     if ( -f "./etc/passwd" and -f "/etc/passwd" )
     {
-        $self->merge_passwd( "./etc/passwd", "/etc/passwd" );
+        #$self->merge_passwd( "./etc/passwd", "/etc/passwd" );
+        $self->merge_passwd( "./etc/passwd", "/etc/passwd", "./etc/shadow", "/etc/shadow" );
     }
     else
     {
@@ -498,7 +564,7 @@ sub merge_system_files
 
     if ( -f "./etc/group" and -f "/etc/group" )
     {
-        $self->merge_group( "./etc/group", "/etc/group" );
+        $self->merge_group( "./etc/group", "/etc/group", "./etc/gshadow", "/etc/gshadow" );
     }
     else
     {
@@ -509,13 +575,13 @@ sub merge_system_files
 
     foreach my $file ( $self->restore_list )
     {
-	if ( -f "./$file" )
-	{
-	    warn "Preserving $file as $file.$now\n";
+        if ( -f "./$file" )
+        {
+            warn "Preserving $file as $file.$now\n";
 
-	    rename "./$file", "./$file.$now"
-		or warn "Couldn't rename ./$file, ./$file.$now\n";
-	}
+            rename "./$file", "./$file.$now"
+                or warn "Couldn't rename ./$file, ./$file.$now\n";
+        }
     }
 
     return 1;

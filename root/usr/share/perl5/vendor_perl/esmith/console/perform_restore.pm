@@ -296,6 +296,24 @@ sub doit
     $devices->destroy;
 
     if (-e "/tmp/restore_$restoreid") {
+        ($rc, $choice) = $console->yesno_page
+            (
+             title => gettext('Modify restored configuration'),
+             text  => gettext ('Do you want to modify configuration before rebooting?'),
+             left => gettext('Keep'),
+             right => gettext('Modify'),
+            );
+        goto KEEPASIS if ($rc == 0);
+	# if we go a reconfigure the DB needs to be aligned to what is expected.
+        system('/etc/e-smith/events/actions/initialize-default-databases >/dev/null 2>&1');
+        use esmith::console::configure;
+	$db->reload;
+        esmith::console::configure->new->doit($console, $db);;
+        KEEPASIS:
+        $console->infobox(
+           title => gettext("Preparing for reconfiguration"),
+           text => gettext("Please stand by while the system is reconfiguring..."),
+        );
         system("/sbin/e-smith/signal-event", "post-upgrade");
 
         $db->set_prop("bootstrap-console", "Run", "yes");

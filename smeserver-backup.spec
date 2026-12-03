@@ -4,7 +4,7 @@ Summary: smeserver module to provide the backup panel
 %define name smeserver-backup
 Name: %{name}
 %define version 11.0.0
-%define release 9
+%define release 10
 Version: %{version}
 Release: %{release}%{?dist}
 License: Artistic
@@ -32,6 +32,11 @@ Requires: smeserver-formmagick >= 1.4.0-12
 Requires: nfs-utils
 
 %changelog
+* Wed Dec 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-10.sme
+- properly sync shadow and gshadow with passwd and gshadow [SME: 11884]
+- allow modify settings after restore [SME: 2489]
+- inform post-upgrade is running after restore [SME: 13871]
+
 * Tue Apr 21 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-9.sme
 - remove legacy server-manager panel [SME: 13506]
 
